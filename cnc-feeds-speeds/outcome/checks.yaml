@@ -1,0 +1,9 @@
+checks:
+  - name: textbook-values
+    run: "python3 code/feeds.py --vc 200 --d 10 --z 3 --fz 0.05"
+    expect_stdout: "rpm=6366 feed_mm_min=955"
+  - name: rpm-cap
+    run: "python3 code/feeds.py --vc 300 --d 3 --z 2 --fz 0.02 --max-rpm 24000"
+    expect_stdout: "rpm=24000 feed_mm_min=960 (rpm capped by machine)"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

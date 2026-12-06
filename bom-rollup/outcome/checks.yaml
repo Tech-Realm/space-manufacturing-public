@@ -1,0 +1,11 @@
+checks:
+  - name: rollup-total
+    run: "python3 code/bom.py outcome/fixtures/assembly.csv outcome/fixtures/parts.csv BIKE --units 10 | tail -1"
+    expect_stdout: "TOTAL,,,,1504.0"
+  - name: spoke-qty
+    run: "python3 code/bom.py outcome/fixtures/assembly.csv outcome/fixtures/parts.csv BIKE --units 10 | grep SPOKE"
+    expect_stdout: "SPOKE,Spoke 2mm,640.0"
+  - name: rejects-cycle
+    run: "python3 code/bom.py outcome/fixtures/cycle.csv outcome/fixtures/parts.csv A; test $? -ne 0"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

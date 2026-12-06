@@ -1,0 +1,31 @@
+name: gcode-preflight
+version: 1.0.0
+category: manufacturing
+summary: "Preflight a CNC G-code file: units, bounds, feed rates and spindle state before it runs on the machine"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: cnc-gcode-preflight
+outcome: "A pass/fail report for a G-code file: units set (G20/G21), absolute mode, XYZ travel within the machine envelope, no cutting moves with spindle off, feed within limits."
+inputs: "G-code file + machine envelope (mm) + max feed"
+tools: [python3]
+compute: own
+domain_knowledge: "RS-274 G-code basics: G0 rapid, G1 feed move, G20/G21 units, G90/G91 modes, M3/M5 spindle."
+verification: L2
+evidence: "outcome/results.json (run r_2f87c38d94, route local-python, 2026-12-04; 2 checks passed)"
+reliability: "3/3"
+cost: "measured: ~0.12s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 14+/Linux, Python 3.9+"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/gcode_check.py part.nc"
+    needs: {tools: [python3], env: []}
+    note: "stdlib Python on this machine"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

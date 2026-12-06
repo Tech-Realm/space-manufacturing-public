@@ -1,0 +1,9 @@
+checks:
+  - name: good-passes
+    run: "python3 code/gcode_check.py outcome/fixtures/good.nc"
+    expect_stdout: "PASS"
+  - name: bad-fails-with-reasons
+    run: "python3 code/gcode_check.py outcome/fixtures/bad.nc; test $? -eq 1"
+    expect_regex: "spindle off[\\s\\S]*outside envelope"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

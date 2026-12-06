@@ -1,0 +1,6 @@
+checks:
+  - name: stack-values
+    run: "python3 code/stack.py outcome/fixtures/chain.csv --min 0.2 --max 0.8 | tr '\\n' ' '"
+    expect_stdout: "nominal=0.5000 worst_case=+-0.3500 (0.1500..0.8500) rss=+-0.1803 (0.3197..0.6803) worst_case: FAIL rss: PASS "
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

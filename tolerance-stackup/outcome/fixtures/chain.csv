@@ -1,0 +1,5 @@
+name,nominal,tol,direction
+housing,20.0,0.1,1
+shaft,10.0,0.05,-1
+spacer,4.5,0.1,-1
+bearing,5.0,0.1,-1

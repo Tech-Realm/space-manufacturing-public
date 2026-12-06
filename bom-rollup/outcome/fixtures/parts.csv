@@ -1,0 +1,6 @@
+part,description,unit_cost
+FRAME,Steel frame,80
+RIM,Alloy rim,15
+SPOKE,Spoke 2mm,0.25
+TIRE,700c tire,12
+BOLT,M5 bolt,0.1

@@ -1,0 +1,6 @@
+checks:
+  - name: sheet-count
+    run: "python3 code/nest.py outcome/fixtures/cutlist.csv --sheet 1220x2440 --kerf 3"
+    expect_regex: "^sheets=3 yield=75.1%"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

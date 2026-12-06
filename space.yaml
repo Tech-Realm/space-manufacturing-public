@@ -1,0 +1,9 @@
+id: manufacturing-public
+title: "Manufacturing (public packs)"
+category: engineering
+category_title: "Engineering & design"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the manufacturing space: 6 complete public packs."
+license: MIT
+env: []

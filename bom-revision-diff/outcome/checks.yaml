@@ -1,0 +1,6 @@
+checks:
+  - name: diff-lines
+    run: "python3 code/bomdiff.py outcome/fixtures/revA.csv outcome/fixtures/revB.csv | tr '\\n' ';'"
+    expect_stdout: "CHANGED BOLT 4 -> 6;ADDED   NUT qty 6;REMOVED SPOKE qty 64;"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."
