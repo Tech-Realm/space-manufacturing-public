@@ -5,16 +5,17 @@
 <!-- lp:generated:start -->
 ## Packs
 
+### engineering
+
+| Pack | Version | Summary | Keys (env names) | Checks |
+|---|---|---|---|---|
+| [manufacturing-toolkit](manufacturing-toolkit/) | 1.0.0 | 5 small manufacturing tools in one pack, each with its own spec, fixture and check: bom-revision-diff, bom-rollup, cnc-feeds-speeds, sheet-cut-nesting, tolerance-stackup. | - | L1 executed · 8/8 via local · reliability 1/1 |
+
 ### manufacturing
 
 | Pack | Version | Summary | Keys (env names) | Checks |
 |---|---|---|---|---|
-| [bom-revision-diff](bom-revision-diff/) | 1.0.0 | Show what changed between two BOM revisions (added, removed, quantity changed) | - | L2 test-verified · 1/1 via local-python · reliability 9/9 |
-| [bom-rollup](bom-rollup/) | 1.0.0 | Generate a flattened bill of materials with total quantities and cost from an assembly tree | - | L2 test-verified · 3/3 via local-python · reliability 8/9 |
-| [cnc-feeds-speeds](cnc-feeds-speeds/) | 1.0.0 | Calculate spindle RPM and feed rate for a milling cut from cutting speed, tool diameter, flutes and chip load | - | L2 test-verified · 2/2 via local-python · reliability 9/9 |
 | [gcode-preflight](gcode-preflight/) | 1.0.0 | Preflight a CNC G-code file: units, bounds, feed rates and spindle state before it runs on the machine | - | L2 test-verified · 2/2 via local-python · reliability 9/9 |
-| [sheet-cut-nesting](sheet-cut-nesting/) | 1.0.0 | Estimate how many stock sheets a cut list needs (shelf nesting) and the material yield | - | L2 test-verified · 1/1 via local-python · reliability 8/9 |
-| [tolerance-stackup](tolerance-stackup/) | 1.0.0 | Compute a 1D tolerance stack-up (worst case and RSS) and say whether an assembly gap stays in spec | - | L2 test-verified · 1/1 via local-python · reliability 9/9 |
 
 Keys this space uses (names only; values stay in each user's vault): none
 

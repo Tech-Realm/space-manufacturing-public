@@ -1,0 +1,11 @@
+checks:
+  - {"name": "bom-revision-diff.diff-lines", "run": "cd tools/bom-revision-diff && { python3 code/bomdiff.py outcome/fixtures/revA.csv outcome/fixtures/revB.csv | tr '\\n' ';' ; }", "expect_stdout": "CHANGED BOLT 4 -> 6;ADDED   NUT qty 6;REMOVED SPOKE qty 64;"}
+  - {"name": "bom-rollup.rollup-total", "run": "cd tools/bom-rollup && { python3 code/bom.py outcome/fixtures/assembly.csv outcome/fixtures/parts.csv BIKE --units 10 | tail -1 ; }", "expect_stdout": "TOTAL,,,,1504.0"}
+  - {"name": "bom-rollup.spoke-qty", "run": "cd tools/bom-rollup && { python3 code/bom.py outcome/fixtures/assembly.csv outcome/fixtures/parts.csv BIKE --units 10 | grep SPOKE ; }", "expect_stdout": "SPOKE,Spoke 2mm,640.0"}
+  - {"name": "bom-rollup.rejects-cycle", "run": "cd tools/bom-rollup && { python3 code/bom.py outcome/fixtures/cycle.csv outcome/fixtures/parts.csv A; test $? -ne 0 ; }"}
+  - {"name": "cnc-feeds-speeds.textbook-values", "run": "cd tools/cnc-feeds-speeds && { python3 code/feeds.py --vc 200 --d 10 --z 3 --fz 0.05 ; }", "expect_stdout": "rpm=6366 feed_mm_min=955"}
+  - {"name": "cnc-feeds-speeds.rpm-cap", "run": "cd tools/cnc-feeds-speeds && { python3 code/feeds.py --vc 300 --d 3 --z 2 --fz 0.02 --max-rpm 24000 ; }", "expect_stdout": "rpm=24000 feed_mm_min=960 (rpm capped by machine)"}
+  - {"name": "sheet-cut-nesting.sheet-count", "run": "cd tools/sheet-cut-nesting && { python3 code/nest.py outcome/fixtures/cutlist.csv --sheet 1220x2440 --kerf 3 ; }", "expect_regex": "^sheets=3 yield=75.1%"}
+  - {"name": "tolerance-stackup.stack-values", "run": "cd tools/tolerance-stackup && { python3 code/stack.py outcome/fixtures/chain.csv --min 0.2 --max 0.8 | tr '\\n' ' ' ; }", "expect_stdout": "nominal=0.5000 worst_case=+-0.3500 (0.1500..0.8500) rss=+-0.1803 (0.3197..0.6803) worst_case: FAIL rss: PASS "}
+rubric:
+  - "Each tool's result is correct on a file of your own."
